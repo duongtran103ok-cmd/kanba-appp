@@ -1,0 +1,6 @@
+{
+  "name": "Kanban Board",
+  "description": "Một ứng dụng bảng Kanban hiện đại, hỗ trợ kéo thả trực quan và trợ lý AI thông minh để tự động tạo kế hoạch dự án.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
