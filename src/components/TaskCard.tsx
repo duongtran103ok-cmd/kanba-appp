@@ -87,21 +87,21 @@ export default function TaskCard({
       draggable
       onDragStart={handleDragStart}
       onDragEnd={onDragEnd}
-      className="group relative bg-white border border-slate-200/80 rounded-xl p-4 shadow-sm hover:shadow-md transition-all duration-200 cursor-grab active:cursor-grabbing hover:border-slate-300 flex flex-col gap-3 overflow-hidden"
+      className="group relative bg-white border border-red-200 p-4 hover:shadow-[3px_3px_0px_0px_rgba(220,38,38,0.15)] hover:border-red-400 transition-all duration-150 cursor-grab active:cursor-grabbing flex flex-col gap-3 overflow-hidden rounded-none"
     >
       {/* Accent strip on left */}
-      <div className={`absolute top-0 left-0 bottom-0 w-1.5 ${getThemeLineColor(task.colorTheme)}`} />
+      <div className={`absolute top-0 left-0 bottom-0 w-1 ${getThemeLineColor(task.colorTheme)}`} />
 
       {/* Header section (Priority & Actions) */}
       <div className="flex justify-between items-center pl-1.5">
         <div className="flex items-center gap-1.5">
-          <span className={`inline-flex items-center gap-1 text-2xs font-medium px-2 py-0.5 rounded-full border ${priorityStyle.bg}`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${priorityStyle.dot}`} />
+          <span className={`inline-flex items-center gap-1 text-2xs font-medium px-2 py-0.5 rounded-none border ${priorityStyle.bg}`}>
+            <span className={`w-1.5 h-1.5 rounded-none ${priorityStyle.dot}`} />
             {priorityStyle.text}
           </span>
           {task.dueDate && (
-            <span className="inline-flex items-center gap-1 text-2xs text-slate-500 bg-slate-50 px-2 py-0.5 rounded-full border border-slate-100">
-              <Calendar size={10} className="text-slate-400" />
+            <span className="inline-flex items-center gap-1 text-2xs text-slate-500 bg-red-50/50 px-2 py-0.5 rounded-none border border-red-100">
+              <Calendar size={10} className="text-red-400" />
               {getFormattedDate(task.dueDate)}
             </span>
           )}
@@ -112,14 +112,14 @@ export default function TaskCard({
           <button
             onClick={() => onOpenDetails(task)}
             title="Sửa công việc"
-            className="p-1 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded transition-colors"
+            className="p-1 text-slate-400 hover:text-red-650 hover:bg-red-50 rounded-none transition-colors"
           >
             <Edit size={14} />
           </button>
           <button
             onClick={() => onDeleteTask(task.id)}
             title="Xóa công việc"
-            className="p-1 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded transition-colors"
+            className="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-none transition-colors"
           >
             <Trash2 size={14} />
           </button>
@@ -131,7 +131,7 @@ export default function TaskCard({
         onClick={() => onOpenDetails(task)}
         className="flex-1 flex flex-col gap-1.5 cursor-pointer pl-1.5"
       >
-        <h4 className="font-semibold text-slate-800 text-sm md:text-[14.5px] leading-snug group-hover:text-indigo-600 transition-colors">
+        <h4 className="font-semibold text-slate-850 text-sm md:text-[14.5px] leading-snug group-hover:text-red-600 transition-colors">
           {task.title}
         </h4>
         {task.description && (
@@ -147,7 +147,7 @@ export default function TaskCard({
           {task.tags.map((tag, idx) => (
             <span
               key={idx}
-              className="text-2xs bg-slate-100 text-slate-600 font-medium px-2 py-0.5 rounded border border-slate-200/50"
+              className="text-2xs bg-red-50 text-red-700 font-medium px-2 py-0.5 rounded-none border border-red-100"
             >
               #{tag}
             </span>
@@ -157,17 +157,17 @@ export default function TaskCard({
 
       {/* Progress & Subtasks */}
       {totalSubtasks > 0 && (
-        <div className="flex flex-col gap-1.5 pl-1.5 bg-slate-50/50 p-2 rounded-lg border border-slate-100">
+        <div className="flex flex-col gap-1.5 pl-1.5 bg-red-50/30 p-2 rounded-none border border-red-100/50">
           <div className="flex justify-between items-center text-3xs font-medium text-slate-500">
             <span className="flex items-center gap-1">
-              <ListTodo size={11} className="text-indigo-500" />
+              <ListTodo size={11} className="text-red-500" />
               Công việc phụ
             </span>
             <span>{completedSubtasks}/{totalSubtasks} ({progressPercent}%)</span>
           </div>
-          <div className="w-full h-1 bg-slate-200 rounded-full overflow-hidden">
+          <div className="w-full h-1 bg-red-100 rounded-none overflow-hidden">
             <div
-              className="h-full bg-indigo-500 rounded-full transition-all duration-300"
+              className="h-full bg-red-600 rounded-none transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -175,7 +175,7 @@ export default function TaskCard({
       )}
 
       {/* Task Footer: Assignee & Direct Edit Detail button */}
-      <div className="flex justify-between items-center mt-1 pt-2.5 border-t border-slate-100 pl-1.5">
+      <div className="flex justify-between items-center mt-1 pt-2.5 border-t border-red-150 pl-1.5">
         <div className="flex items-center gap-2">
           {task.assignee ? (
             <div className="flex items-center gap-1.5" title={`Phân công cho: ${task.assignee.name}`}>
@@ -183,7 +183,7 @@ export default function TaskCard({
                 src={task.assignee.avatarUrl}
                 alt={task.assignee.name}
                 referrerPolicy="no-referrer"
-                className="w-5.5 h-5.5 rounded-full border border-slate-200"
+                className="w-5.5 h-5.5 rounded-none border border-red-200"
               />
               <span className="text-3xs font-medium text-slate-600 truncate max-w-[80px]">
                 {task.assignee.name}
@@ -198,7 +198,7 @@ export default function TaskCard({
         
         <button
           onClick={() => onOpenDetails(task)}
-          className="text-3xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5 group/btn"
+          className="text-3xs font-semibold text-red-600 hover:text-red-800 flex items-center gap-0.5 group/btn"
         >
           Chi tiết
           <ArrowUpRight size={10} className="transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />

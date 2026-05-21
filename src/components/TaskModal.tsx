@@ -176,23 +176,23 @@ export default function TaskModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm animate-fade-in overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fade-in overflow-y-auto">
       <div 
-        className="relative bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col my-8 max-h-[90vh]"
+        className="relative bg-white rounded-none border-2 border-red-900 shadow-[8px_8px_0px_0px_rgba(185,28,28,0.15)] w-full max-w-2xl overflow-hidden flex flex-col my-8 max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Color stripe accent code */}
-        <div className={`h-2 w-full bg-slate-200 flex`}>
+        <div className={`h-2 w-full bg-red-100 flex`}>
           {COLORS_POOL.map((theme) => (
             <button
               key={theme}
               onClick={() => setColorTheme(theme)}
               className={`flex-1 transition-all hover:opacity-100 ${
-                theme === "indigo" ? "bg-indigo-500" :
-                theme === "rose" ? "bg-rose-500" :
+                theme === "indigo" ? "bg-red-600" :
+                theme === "rose" ? "bg-rose-600" :
                 theme === "amber" ? "bg-amber-500" :
-                theme === "emerald" ? "bg-emerald-500" :
-                theme === "sky" ? "bg-sky-500" : "bg-slate-400"
+                theme === "emerald" ? "bg-emerald-600" :
+                theme === "sky" ? "bg-sky-500" : "bg-red-800"
               } ${colorTheme === theme ? "h-3 -translate-y-0.5" : "opacity-80"}`}
               title={`Đổi chủ đề màu: ${theme}`}
             />
@@ -200,18 +200,18 @@ export default function TaskModal({
         </div>
 
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+        <div className="px-6 py-4 border-b-2 border-red-950 flex justify-between items-center bg-red-50/40">
           <div>
-            <span className="text-4xs text-slate-400 font-bold uppercase tracking-wider">
+            <span className="text-4xs text-red-700 font-bold uppercase tracking-wider">
               {isEditMode ? "Chỉnh Sửa Thẻ Công Việc" : "Tạo Thẻ Công Việc Mới"}
             </span>
-            <h3 className="font-bold text-slate-800 text-lg font-display">
+            <h3 className="font-bold text-slate-850 text-lg font-display">
               {title || <span className="text-slate-350 italic">Chưa đặt tiêu đề</span>}
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-none transition-colors cursor-pointer"
           >
             <X size={20} />
           </button>
@@ -230,7 +230,7 @@ export default function TaskModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ví dụ: Thiết kế giao diện Dashboard"
-              className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 bg-slate-50/30 transition-all font-display"
+              className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-none border border-red-200 focus:outline-none focus:border-red-650 bg-red-50/10 transition-all font-display"
               required
             />
           </div>
@@ -243,14 +243,14 @@ export default function TaskModal({
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Mô tả cụ thể yêu cầu của công việc này hoặc ghi chú quan trọng..."
+              placeholder="Mô tả cụ thể yêu cầu của công việc này..."
               rows={3}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 bg-slate-50/30 transition-all text-xs leading-relaxed"
+              className="w-full px-3.5 py-2 rounded-none border border-red-200 focus:outline-none focus:border-red-650 bg-red-50/10 transition-all text-xs leading-relaxed"
             />
           </div>
 
           {/* Combined Options Grid (Stage, Priority, Date, Assignee) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50/60 p-4 rounded-2xl border border-slate-100">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-red-50/30 p-4 rounded-none border border-red-100">
             {/* Stage Selector */}
             <div className="space-y-1">
               <label className="text-3xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
@@ -259,7 +259,7 @@ export default function TaskModal({
               <select
                 value={stage}
                 onChange={(e) => setStage(e.target.value as StageType)}
-                className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-1.5 text-xs bg-white border border-red-200 rounded-none focus:outline-none focus:border-red-650"
               >
                 <option value="backlog">Ý tưởng / Backlog</option>
                 <option value="todo">Cần làm / ToDo</option>
@@ -277,7 +277,7 @@ export default function TaskModal({
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as PriorityType)}
-                className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-1.5 text-xs bg-white border border-red-200 rounded-none focus:outline-none focus:border-red-650"
               >
                 <option value="high">🔴 Cao (High)</option>
                 <option value="medium">🟡 Trung bình (Medium)</option>
@@ -288,21 +288,21 @@ export default function TaskModal({
             {/* Due Date */}
             <div className="space-y-1">
               <label className="text-3xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-                <Calendar size={12} className="text-slate-400" />
+                <Calendar size={12} className="text-red-400" />
                 Hạn chót (Due Date)
               </label>
               <input
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-1.5 text-xs bg-white border border-red-200 rounded-none focus:outline-none focus:border-red-650"
               />
             </div>
 
             {/* Assignee Selection */}
             <div className="space-y-1">
               <label className="text-3xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-                <User size={12} className="text-slate-400" />
+                <User size={12} className="text-red-400" />
                 Phân công cho
               </label>
               <div className="flex gap-2">
@@ -312,7 +312,7 @@ export default function TaskModal({
                     const found = ASSIGNEES_POOL.find(a => a.name === e.target.value);
                     if (found) setAssignee(found);
                   }}
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-1.5 text-xs bg-white border border-red-200 rounded-none focus:outline-none focus:border-red-650"
                 >
                   {ASSIGNEES_POOL.map((a) => (
                     <option key={a.name} value={a.name}>
@@ -324,7 +324,7 @@ export default function TaskModal({
                   src={assignee.avatarUrl}
                   alt={assignee.name}
                   referrerPolicy="no-referrer"
-                  className="w-8 h-8 rounded-full border border-slate-200 shrink-0"
+                  className="w-8 h-8 rounded-none border border-red-200 shrink-0"
                 />
               </div>
             </div>
@@ -333,7 +333,7 @@ export default function TaskModal({
           {/* Tags Section */}
           <div className="space-y-2">
             <label className="text-2xs font-bold text-slate-500 uppercase tracking-wide flex items-center gap-1">
-              <Tag size={12} className="text-indigo-500" />
+              <Tag size={12} className="text-red-500" />
               Nhãn chủ đề (Tags)
             </label>
             <div className="flex gap-2">
@@ -341,14 +341,14 @@ export default function TaskModal({
                 type="text"
                 value={newTag}
                 onChange={(e) => setNewTag(e.target.value)}
-                placeholder="Nhập nhãn mới (ấn enter hoặc Thêm)"
-                className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500"
+                placeholder="Nhập nhãn mới..."
+                className="flex-1 px-3 py-1.5 text-xs rounded-none border border-red-200 focus:outline-none focus:border-red-650"
                 onKeyDown={(e) => e.key === "Enter" && handleAddTag(e)}
               />
               <button
                 type="button"
                 onClick={handleAddTag}
-                className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold rounded-none border border-red-200 transition-colors cursor-pointer"
               >
                 Thêm
               </button>
@@ -358,13 +358,13 @@ export default function TaskModal({
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1 text-2xs bg-indigo-50 text-indigo-700 font-semibold px-2 py-0.5 rounded-full border border-indigo-100"
+                    className="inline-flex items-center gap-1 text-2xs bg-red-50 text-red-700 font-semibold px-2 py-0.5 rounded-none border border-red-200"
                   >
                     #{tag}
                     <button
                       type="button"
                       onClick={() => handleRemoveTag(tag)}
-                      className="hover:text-red-500 p-0.5 rounded-full"
+                      className="hover:text-red-650 p-0.5 rounded-none"
                     >
                       <X size={10} />
                     </button>
@@ -380,7 +380,7 @@ export default function TaskModal({
           <div className="space-y-3">
             <div className="flex flex-wrap justify-between items-center gap-2">
               <label className="text-2xs font-bold text-slate-500 uppercase tracking-wide flex items-center gap-1">
-                <CheckSquare size={12} className="text-indigo-500" />
+                <CheckSquare size={12} className="text-red-500" />
                 Danh sách công việc phụ ({subtasks.length})
               </label>
               
@@ -389,7 +389,7 @@ export default function TaskModal({
                 type="button"
                 onClick={handleAIEnhance}
                 disabled={isEnhancing}
-                className="inline-flex items-center gap-1 text-3xs font-bold px-2.5 py-1 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white rounded-lg shadow-sm hover:shadow transition-all disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1 text-3xs font-bold px-2.5 py-1 bg-gradient-to-r from-red-600 to-rose-700 text-white rounded-none border border-red-800 shadow-sm disabled:opacity-50 cursor-pointer animate-none"
               >
                 <Sparkles size={11} className={`${isEnhancing ? "animate-spin" : ""}`} />
                 {isEnhancing ? "AI Đang Tách Việc..." : "Ai Phân Rã Checklist"}
@@ -397,7 +397,7 @@ export default function TaskModal({
             </div>
 
             {aiError && (
-              <div className="text-2xs text-rose-600 bg-rose-50 border border-rose-100 p-2 rounded-lg">
+              <div className="text-2xs text-rose-600 bg-rose-50 border border-rose-100 p-2 rounded-none">
                 ⚠️ {aiError}
               </div>
             )}
@@ -408,7 +408,7 @@ export default function TaskModal({
                 {subtasks.map((st) => (
                   <div
                     key={st.id}
-                    className="flex justify-between items-center gap-2 p-2 bg-slate-50 hover:bg-slate-100/80 rounded-lg border border-slate-150/50 transition-all text-xs"
+                    className="flex justify-between items-center gap-2 p-2 bg-white hover:bg-red-50/20 rounded-none border border-red-150 transition-all text-xs"
                   >
                     <button
                       type="button"
@@ -416,18 +416,18 @@ export default function TaskModal({
                       className="flex items-center gap-2 font-medium text-slate-700 flex-1 text-left"
                     >
                       {st.completed ? (
-                        <CheckSquare size={15} className="text-emerald-500 shrink-0" />
+                        <CheckSquare size={15} className="text-red-600 shrink-0" />
                       ) : (
                         <Square size={15} className="text-slate-400 shrink-0" />
                       )}
-                      <span className={st.completed ? "line-through text-slate-450" : ""}>
+                      <span className={st.completed ? "line-through text-slate-400" : ""}>
                         {st.title}
                       </span>
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDeleteSubtask(st.id)}
-                      className="p-1 text-slate-450 hover:text-rose-600 rounded"
+                      className="p-1 text-slate-400 hover:text-red-600 rounded-none"
                     >
                       <Trash2 size={12} />
                     </button>
@@ -435,7 +435,7 @@ export default function TaskModal({
                 ))}
               </div>
             ) : (
-              <p className="text-3xs text-slate-400 italic bg-slate-50/50 p-4 rounded-xl border border-dashed border-slate-200 text-center">
+              <p className="text-3xs text-slate-400 italic bg-red-50/10 p-4 rounded-none border border-dashed border-red-200 text-center">
                 Chưa có công việc phụ nào ở đây. Nhấn nút AI ở trên để tự tạo tự động trong 2 giây!
               </p>
             )}
@@ -447,13 +447,13 @@ export default function TaskModal({
                 value={newSubtaskTitle}
                 onChange={(e) => setNewSubtaskTitle(e.target.value)}
                 placeholder="Thêm nhiệm vụ phụ thủ công..."
-                className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500"
+                className="flex-1 px-3 py-1.5 text-xs rounded-none border border-red-200 focus:outline-none focus:border-red-650"
                 onKeyDown={(e) => e.key === "Enter" && handleAddSubtask()}
               />
               <button
                 type="button"
                 onClick={handleAddSubtask}
-                className="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-lg transition-colors cursor-pointer"
+                className="px-3 py-1.5 bg-red-750 hover:bg-red-800 text-white font-semibold text-xs rounded-none transition-colors cursor-pointer"
               >
                 Thêm việc
               </button>
@@ -463,7 +463,7 @@ export default function TaskModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex justify-between items-center">
+        <div className="px-6 py-4 bg-red-50/30 border-t border-red-200 flex justify-between items-center">
           <div>
             {isEditMode && (
               <span className="text-3xs text-slate-400">
@@ -474,13 +474,13 @@ export default function TaskModal({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-slate-600 hover:bg-slate-100 text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+              className="px-4 py-2 text-slate-600 hover:bg-red-50 text-xs font-semibold rounded-none transition-colors cursor-pointer"
             >
               Hủy
             </button>
             <button
               onClick={handleSave}
-              className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-sm hover:shadow transition-all cursor-pointer"
+              className="px-5 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,0.15)] border border-red-800 transition-all cursor-pointer"
             >
               Cập nhật / Lưu
             </button>

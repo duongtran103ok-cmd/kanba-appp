@@ -71,28 +71,28 @@ export default function KanbanColumn({
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`flex flex-col w-[280px] md:w-[325px] shrink-0 rounded-2xl border transition-all duration-200 h-full max-h-[calc(100vh-210px)] select-none ${
+      className={`flex flex-col w-[280px] md:w-[325px] shrink-0 border-2 transition-all duration-150 h-full max-h-[calc(100vh-210px)] select-none rounded-none ${
         isDragOver 
-          ? "border-indigo-400 bg-indigo-50/20 shadow-inner scale-[1.005] ring-2 ring-indigo-500/10" 
-          : "border-slate-200 bg-slate-50/50"
+          ? "border-red-500 bg-red-100/30 scale-[1.005] ring-2 ring-red-500/15" 
+          : "border-red-900 bg-red-50/15"
       }`}
     >
       {/* Column Header */}
-      <div className="p-4 border-b border-slate-100 flex flex-col gap-1 bg-white rounded-t-2xl shadow-sm">
+      <div className="p-4 border-b-2 border-red-900 flex flex-col gap-1 bg-white rounded-none">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <span className={`w-2.5 h-2.5 rounded-full ${stage.color}`} />
-            <h3 className="font-bold text-slate-800 text-sm md:text-base font-display tracking-tight">
+            <span className={`w-2.5 h-2.5 rounded-none ${stage.color}`} />
+            <h3 className="font-bold text-slate-850 text-sm md:text-base font-display tracking-tight">
               {stage.title}
             </h3>
-            <span className={`text-2xs font-bold px-2 py-0.5 rounded-full border ${getHeaderTextColorClass(stage.id)}`}>
+            <span className={`text-2xs font-bold px-2 py-0.5 rounded-none border ${getHeaderTextColorClass(stage.id)}`}>
               {tasks.length}
             </span>
           </div>
           
           <button 
             onClick={() => onQuickAddTask(stage.id)}
-            className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-none transition-colors cursor-pointer"
             title="Thêm nhanh công việc ở cột này"
           >
             <Plus size={16} />
@@ -119,12 +119,12 @@ export default function KanbanColumn({
             />
           ))
         ) : (
-          <div className="flex-1 flex flex-col items-center justify-center p-10 text-center border-2 border-dashed border-slate-200/60 rounded-xl bg-white/50 my-2">
-            <ClipboardList className="text-slate-300 mb-2 stroke-[1.2]" size={36} />
+          <div className="flex-1 flex flex-col items-center justify-center p-10 text-center border-2 border-dashed border-red-200/60 rounded-none bg-white/50 my-2">
+            <ClipboardList className="text-red-300 mb-2 stroke-[1.2]" size={36} />
             <p className="text-2xs font-medium text-slate-400">Trống</p>
             <button
               onClick={() => onQuickAddTask(stage.id)}
-              className="mt-2 text-3xs font-semibold text-indigo-600 hover:text-indigo-800 hover:underline"
+              className="mt-2 text-3xs font-semibold text-red-600 hover:text-red-800 hover:underline"
             >
               Thêm công việc
             </button>
@@ -133,17 +133,17 @@ export default function KanbanColumn({
 
         {/* Visual drop indicator spacer shown when hovering and list is empty */}
         {isDragOver && tasks.length === 0 && (
-          <div className="h-20 border-2 border-dashed border-indigo-400/80 rounded-xl bg-indigo-50/40 flex items-center justify-center text-xs text-indigo-500 font-medium">
+          <div className="h-20 border-2 border-dashed border-red-400 bg-red-50/40 flex items-center justify-center text-xs text-red-600 font-medium rounded-none">
             Thả thẻ tại đây
           </div>
         )}
       </div>
 
       {/* Bottom Button Footer (Sleek full length action) */}
-      <div className="p-2 border-t border-slate-150/40 bg-white/40 rounded-b-2xl">
+      <div className="p-2 border-t border-red-150/60 bg-white/40 rounded-none">
         <button
           onClick={() => onQuickAddTask(stage.id)}
-          className="w-full py-2 px-3 text-xs font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white rounded-xl border border-transparent hover:border-slate-200/80 transition-all duration-150 flex items-center justify-center gap-1.5 cursor-pointer"
+          className="w-full py-2 px-3 text-xs font-semibold text-slate-700 hover:text-red-600 hover:bg-white rounded-none border border-transparent hover:border-red-300 transition-all duration-150 flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <Plus size={13} />
           Thêm việc mới

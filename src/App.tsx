@@ -336,15 +336,15 @@ export default function App() {
   const completionPercentage = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
 
   return (
-    <div id="kanban-app-root" className="min-h-screen bg-slate-50/60 pb-12 flex flex-col font-sans transition-colors duration-250">
+    <div id="kanban-app-root" className="min-h-screen bg-red-50/20 pb-12 flex flex-col font-sans transition-colors duration-250">
       
       {/* Dynamic Header */}
-      <header className="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
+      <header className="bg-white border-b-2 border-red-900 sticky top-0 z-30 shadow-none">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
           
           {/* Logo & Project description */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-600 to-violet-500 text-white flex items-center justify-center shadow-md shadow-indigo-200">
+            <div className="w-10 h-10 rounded-none bg-red-600 text-white flex items-center justify-center border-2 border-red-950">
               <Layers size={22} className="stroke-[2.2]" />
             </div>
             <div>
@@ -353,7 +353,7 @@ export default function App() {
                   type="text"
                   value={project.name}
                   onChange={(e) => setProject({ ...project, name: e.target.value })}
-                  className="font-bold text-slate-800 text-lg md:text-xl font-display bg-transparent hover:bg-slate-100/80 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded px-1 w-full max-w-[280px] md:max-w-[360px] transition-colors"
+                  className="font-bold text-slate-850 text-lg md:text-xl font-display bg-transparent hover:bg-red-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-red-500 rounded-none px-1 w-full max-w-[280px] md:max-w-[360px] transition-colors"
                   title="Nhấp đúp chuột để đổi tên dự án"
                 />
               </div>
@@ -361,7 +361,7 @@ export default function App() {
                 type="text"
                 value={project.description}
                 onChange={(e) => setProject({ ...project, description: e.target.value })}
-                className="text-xs text-slate-500 w-full max-w-[320px] md:max-w-[480px] bg-transparent hover:bg-slate-100/80 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded px-1 mt-0.5 transition-colors block truncate"
+                className="text-xs text-slate-500 w-full max-w-[320px] md:max-w-[480px] bg-transparent hover:bg-red-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-red-500 rounded-none px-1 mt-0.5 transition-colors block truncate"
                 title="Nhấp để sửa mô tả ngắn"
               />
             </div>
@@ -375,16 +375,16 @@ export default function App() {
                 setIsPlannerOpen(true);
                 setPlannerError("");
               }}
-              className="px-4 py-2 bg-gradient-to-r from-violet-600 via-indigo-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-indigo-100 flex items-center gap-1.5 cursor-pointer transition-all hover:scale-[1.02]"
+              className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-none border-2 border-red-950 flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_rgba(0,0,0,0.15)] transition-all hover:scale-[1.01]"
             >
-              <Sparkles size={14} className="animate-pulse" />
+              <Sparkles size={14} className="animate-pulse text-amber-300" />
               💡 Nhờ AI Lên Kế Hoạch
             </button>
 
             {/* Smart Analytics analysis trigger */}
             <button
               onClick={handleAIAnalyzeBoard}
-              className="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl border border-indigo-150 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold rounded-none border-2 border-red-900 transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Phân tích tiến trình và cảnh báo tắc nghẽn bằng AI"
             >
               <BrainCircuit size={14} />
@@ -392,10 +392,10 @@ export default function App() {
             </button>
 
             {/* Sub-actions dropdown tools */}
-            <div className="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+            <div className="flex items-center gap-1.5 bg-white p-1.5 rounded-none border-2 border-red-900">
               {/* Import trigger */}
               <label 
-                className="p-1 px-2 text-slate-600 hover:text-slate-900 rounded-md hover:bg-white transition-all text-3xs font-semibold cursor-pointer flex items-center gap-1"
+                className="p-1 px-2 text-slate-600 hover:text-red-700 rounded-none hover:bg-red-50 transition-all text-3xs font-semibold cursor-pointer flex items-center gap-1"
                 title="Khôi phục trạng thái từ File"
               >
                 <Upload size={11} />
@@ -408,24 +408,24 @@ export default function App() {
                 />
               </label>
 
-              <span className="text-slate-350 select-none">|</span>
+              <span className="text-red-200 select-none">|</span>
 
               {/* Export trigger */}
               <button
                 onClick={handleExportData}
-                className="p-1 px-2 text-slate-600 hover:text-slate-900 rounded-md hover:bg-white transition-all text-3xs font-semibold cursor-pointer flex items-center gap-1"
+                className="p-1 px-2 text-slate-600 hover:text-red-700 rounded-none hover:bg-red-50 transition-all text-3xs font-semibold cursor-pointer flex items-center gap-1"
                 title="Lưu trữ cấu trúc bảng ra File JSON"
               >
                 <Download size={11} />
                 Xuất
               </button>
 
-              <span className="text-slate-350 select-none">|</span>
+              <span className="text-red-200 select-none">|</span>
 
               {/* Reset to initial trigger */}
               <button
                 onClick={handleResetToDefault}
-                className="p-1 text-slate-500 hover:text-rose-600 rounded-md hover:bg-white transition-all text-3xs"
+                className="p-1 text-slate-500 hover:text-red-600 rounded-none hover:bg-red-50 transition-all text-3xs"
                 title="Đặt lại bảng gốc tự động"
               >
                 <RefreshCw size={11} />
@@ -437,17 +437,17 @@ export default function App() {
       </header>
 
       {/* Stats Indicators Banner Layout */}
-      <section className="bg-slate-100/50 border-b border-slate-200/60 py-3.5 px-4 sm:px-6 lg:px-8">
+      <section className="bg-red-50/20 border-b-2 border-red-950/20 py-3.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           
           {/* Real-time statistics counters */}
           <div className="flex flex-wrap items-center gap-4 md:gap-6">
             <div className="flex items-center gap-3">
-              <span className="text-2xs font-bold text-slate-500 uppercase tracking-widest block">Tiến độ chung:</span>
-              <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200">
-                <span className="text-xs font-bold text-indigo-650">{completionPercentage}%</span>
-                <div className="w-24 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-150">
-                  <div className="h-full bg-indigo-600 rounded-full transition-all duration-550" style={{ width: `${completionPercentage}%` }} />
+              <span className="text-2xs font-bold text-slate-500 uppercase tracking-widest block font-sans">Tiến độ chung:</span>
+              <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-none border border-red-200">
+                <span className="text-xs font-bold text-red-700">{completionPercentage}%</span>
+                <div className="w-24 h-2 bg-slate-100 rounded-none overflow-hidden border border-red-150">
+                  <div className="h-full bg-red-650 rounded-none transition-all duration-550" style={{ width: `${completionPercentage}%` }} />
                 </div>
               </div>
             </div>
@@ -521,7 +521,7 @@ export default function App() {
               <select
                 value={assigneeFilter}
                 onChange={(e) => setAssigneeFilter(e.target.value)}
-                className="bg-slate-50 border border-slate-200 text-slate-700 rounded-lg text-2xs px-2 py-1.5 focus:outline-none focus:border-indigo-500 font-medium cursor-pointer"
+                className="bg-white border border-red-200 text-slate-700 rounded-none text-2xs px-2 py-1.5 focus:outline-none focus:border-red-650 font-medium cursor-pointer"
               >
                 <option value="all">Mọi người</option>
                 {ASSIGNEES_POOL.map((as) => (
@@ -540,7 +540,7 @@ export default function App() {
                   setPriorityFilter("all");
                   setAssigneeFilter("all");
                 }}
-                className="p-1 px-2.5 text-3xs font-semibold text-rose-600 hover:text-white bg-rose-50 hover:bg-rose-600 rounded-lg border border-rose-100 transition-colors"
+                className="p-1 px-2.5 text-3xs font-semibold text-red-600 hover:text-white bg-red-50 hover:bg-red-600 rounded-none border border-red-150 transition-colors cursor-pointer"
               >
                 Xóa lọc
               </button>
@@ -549,7 +549,7 @@ export default function App() {
             {/* Direct Add Task Shortcut Button */}
             <button
               onClick={() => handleOpenNewTaskModal("todo")}
-              className="md:ml-2.5 px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white text-3xs font-bold rounded-xl flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="md:ml-2.5 px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-3xs font-bold rounded-none border border-red-800 flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <Plus size={12} />
               Thêm Thẻ Mới
@@ -593,27 +593,27 @@ export default function App() {
 
       {/* PANEL 2: AI Planner Setup Assistant Dialog */}
       {isPlannerOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md animate-fade-in">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden border border-slate-200">
-            <div className="px-6 py-4 border-b border-slate-100 bg-gradient-to-r from-violet-600 to-indigo-600 text-white flex justify-between items-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs animate-fade-in">
+          <div className="bg-white rounded-none shadow-xl w-full max-w-lg overflow-hidden border-2 border-red-950 shadow-[6px_6px_0px_0px_rgba(185,28,28,0.15)]">
+            <div className="px-6 py-4 border-b-2 border-red-950 bg-gradient-to-r from-red-650 to-rose-700 text-white flex justify-between items-center">
               <div className="flex items-center gap-2">
                 <Sparkles className="text-amber-300 animate-bounce" size={18} />
                 <h3 className="font-bold font-display text-sm md:text-base">Trợ Lý AI Lên Kế Hoạch Dự Án</h3>
               </div>
               <button
                 onClick={() => setIsPlannerOpen(false)}
-                className="text-white hover:text-indigo-100 p-1 bg-white/10 hover:bg-white/25 rounded-md cursor-pointer"
+                className="text-white hover:text-red-100 p-1 bg-white/10 hover:bg-white/20 rounded-none cursor-pointer"
               >
                 <X size={16} />
               </button>
             </div>
 
             <div className="p-6 space-y-4">
-              <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-xl space-y-2">
-                <p className="text-xs text-indigo-800 leading-relaxed font-semibold">
+              <div className="p-4 bg-red-50 border border-red-100 rounded-none space-y-2">
+                <p className="text-xs text-red-800 leading-relaxed font-semibold">
                   🚀 Bạn đang muốn triển khai dự án gì? 
                 </p>
-                <p className="text-3xs text-indigo-600 leading-relaxed">
+                <p className="text-3xs text-red-650 leading-relaxed">
                   Nhập ý tưởng của bạn (ví dụ: "Viết ứng dụng giao đồ ăn", "Tổ chức tiệc sinh nhật bất ngờ", "Chiến dịch quảng cáo ra mắt sản phẩm mới"). AI của chúng tôi sẽ thiết kế và lập nên danh sách phân bố việc tương ứng từ backlog tới done!
                 </p>
               </div>
@@ -627,34 +627,34 @@ export default function App() {
                   onChange={(e) => setPlannerPrompt(e.target.value)}
                   placeholder="Ví dụ: Thiết kế hành trình khai trương quán cafe trà sữa xinh xắn trong 3 tuần..."
                   rows={4}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 bg-slate-50/30 transition-all placeholder:text-slate-400"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-none border border-red-200 focus:outline-none focus:border-red-600 bg-red-50/10 transition-all placeholder:text-red-300"
                   required
                 />
               </div>
 
               {plannerError && (
-                <div className="p-3 bg-rose-50 border border-rose-100 text-rose-700 text-2xs rounded-lg">
+                <div className="p-3 bg-rose-50 border border-rose-100 text-rose-750 text-2xs rounded-none">
                   🔴 {plannerError}
                 </div>
               )}
 
               <div className="flex items-center gap-2 text-4xs text-slate-450 italic justify-center">
-                <Sparkles size={11} className="text-indigo-500" />
+                <Sparkles size={11} className="text-red-500" />
                 Vận hành bởi Gemini 3.5 Flash siêu tốc của Google.
               </div>
             </div>
 
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2.5">
+            <div className="px-6 py-4 bg-red-50/30 border-t border-red-200 flex justify-end gap-2.5">
               <button
                 onClick={() => setIsPlannerOpen(false)}
-                className="px-4 py-2 text-slate-500 hover:bg-slate-100 text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2 text-slate-600 hover:bg-red-50 text-xs font-semibold rounded-none transition-colors cursor-pointer"
               >
                 Hủy
               </button>
               <button
                 onClick={handleAIGeneratePlan}
                 disabled={isGeneratingPlan}
-                className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,0.15)] border border-red-850 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {isGeneratingPlan ? (
                   <>
@@ -675,16 +675,16 @@ export default function App() {
 
       {/* PANEL 3: AI Scrum Board Analysis Side Sheet Panel */}
       {isAnalysisOpen && (
-        <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white border-l border-slate-200 shadow-2xl flex flex-col animate-slide-in">
+        <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white border-l-4 border-red-950 shadow-2xl flex flex-col animate-slide-in rounded-none">
           {/* Panel Header */}
-          <div className="px-6 py-5 border-b border-slate-100 bg-indigo-900 text-white flex justify-between items-center">
+          <div className="px-6 py-5 border-b-2 border-red-950 bg-red-955 text-white flex justify-between items-center">
             <div className="flex items-center gap-2">
               <BrainCircuit className="text-amber-300 animate-pulse" size={18} />
               <h3 className="font-bold font-display text-sm md:text-base">Mã Phân Tích Scrum Master AI</h3>
             </div>
             <button
               onClick={() => setIsAnalysisOpen(false)}
-              className="text-white hover:text-indigo-150 p-1.5 hover:bg-indigo-805 bg-white/10 rounded-lg cursor-pointer"
+              className="text-white hover:text-red-100 p-1.5 hover:bg-red-900 bg-white/10 rounded-none cursor-pointer"
             >
               <X size={16} />
             </button>
@@ -694,56 +694,56 @@ export default function App() {
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
             {isAnalyzing ? (
               <div className="h-full flex flex-col items-center justify-center text-center space-y-4 py-20">
-                <div className="w-12 h-12 rounded-full border-4 border-indigo-200 border-t-indigo-600 animate-spin" />
+                <div className="w-12 h-12 rounded-none border-4 border-red-100 border-t-red-600 animate-spin" />
                 <div className="space-y-1">
                   <p className="text-xs font-bold text-slate-800">Scrum Master AI đang chấm điểm...</p>
-                  <p className="text-3xs text-slate-400">Đang quét phân bổ các thẻ và đọc thông tin nút thắt dự án</p>
+                  <p className="text-3xs text-slate-405">Đang quét phân bổ các thẻ và đọc thông tin nút thắt dự án</p>
                 </div>
               </div>
             ) : analysisError ? (
-              <div className="p-4 bg-rose-50 border border-rose-100 text-rose-700 text-xs rounded-xl space-y-2">
+              <div className="p-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-none space-y-2">
                 <p className="font-bold">Nhận dạng lỗi xảy ra:</p>
                 <p className="text-2xs">{analysisError}</p>
                 <button
                   onClick={handleAIAnalyzeBoard}
-                  className="mt-2 text-2xs font-bold text-rose-600 hover:underline flex items-center gap-1"
+                  className="mt-2 text-2xs font-bold text-red-650 hover:underline flex items-center gap-1"
                 >
                   <RefreshCw size={11} /> Thử lại
                 </button>
               </div>
             ) : aiAnalysis ? (
               <div className="space-y-4">
-                <div className="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-150/60">
+                <div className="flex justify-between items-center bg-red-50/20 p-3 rounded-none border border-red-150">
                   <span className="text-3xs text-slate-400 font-semibold uppercase">Lần cập nhật cuối</span>
-                  <span className="text-3xs font-bold text-slate-700 bg-white border px-2 py-0.5 rounded">
+                  <span className="text-3xs font-bold text-red-700 bg-white border border-red-200 px-2 py-0.5 rounded-none">
                     ⏱️ Lúc {aiAnalysis.timestamp}
                   </span>
                 </div>
 
                 {/* AI Markdown response parsed visually */}
-                <div className="prose prose-xs text-xs text-slate-700 leading-relaxed space-y-3.5">
-                  <div className="bg-indigo-50/40 p-4 rounded-xl border border-indigo-100 text-slate-700 font-sans space-y-2 whitespace-pre-line text-2xs md:text-xs">
+                <div className="prose prose-xs text-xs text-slate-705 leading-relaxed space-y-3.5">
+                  <div className="bg-red-50/10 p-4 rounded-none border border-red-200 text-slate-700 font-sans space-y-2 whitespace-pre-line text-2xs md:text-xs">
                     {aiAnalysis.analysis}
                   </div>
                 </div>
 
                 {/* Warning on empty high tasks */}
                 {tasks.some(t => t.priority === "high" && t.stage !== "done") && (
-                  <div className="p-3 bg-amber-50 border border-amber-100 rounded-xl flex gap-2.5 items-start">
-                    <AlertTriangle className="text-amber-500 shrink-0 mt-0.5" size={15} />
-                    <div className="text-3xs text-amber-800 leading-normal">
-                      <strong className="font-bold">Cảnh báo từ Scrum Master:</strong> Nhiều thẻ độ ưu tiên <span className="font-bold underline text-amber-900">Cao (High)</span> chưa được đưa vào cột 'Đã xong'. Vui lòng điều chỉnh nguồn lực giải quyết các thẻ khẩn cấp này trước.
+                  <div className="p-3 bg-red-50 border border-red-200 rounded-none flex gap-2.5 items-start">
+                    <AlertTriangle className="text-red-600 shrink-0 mt-0.5" size={15} />
+                    <div className="text-3xs text-red-800 leading-normal">
+                      <strong className="font-bold">Cảnh báo từ Scrum Master:</strong> Nhiều thẻ độ ưu tiên <span className="font-bold underline text-red-900">Cao (High)</span> chưa được đưa vào cột 'Đã xong'. Vui lòng điều chỉnh nguồn lực giải quyết các thẻ khẩn cấp này trước.
                     </div>
                   </div>
                 )}
               </div>
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-center space-y-3 py-16">
-                <BrainCircuit className="text-slate-300 stroke-[1.2]" size={42} />
+                <BrainCircuit className="text-red-200 stroke-[1.2]" size={42} />
                 <p className="text-2xs font-semibold text-slate-500">Chưa có kết quả phân tích nào.</p>
                 <button
                   onClick={handleAIAnalyzeBoard}
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-all shadow-sm cursor-pointer"
+                  className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-none transition-all shadow-none border border-red-800 cursor-pointer"
                 >
                   Nhấp để chạy chẩn đoán AI
                 </button>
@@ -751,10 +751,10 @@ export default function App() {
             )}
           </div>
 
-          <div className="px-6 py-4 bg-slate-50 border-t border-slate-100">
+          <div className="px-6 py-4 bg-red-50/30 border-t border-red-200">
             <button
               onClick={() => setIsAnalysisOpen(false)}
-              className="w-full py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition-colors cursor-pointer"
+              className="w-full py-2 bg-neutral-100 hover:bg-neutral-200 text-slate-700 text-xs font-bold rounded-none transition-colors cursor-pointer"
             >
               Đóng bảng phân tách
             </button>
